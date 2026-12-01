@@ -54,6 +54,7 @@ else
   ifeq ($(OS),Linux)
     LDFLAGS+=-rdynamic
   endif
+  CFLAGS+=-D_GLIBCXX_ASSERTIONS
   OBJDIR=debug
   OBJSUF=d
 endif

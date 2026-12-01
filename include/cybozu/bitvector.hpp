@@ -200,7 +200,7 @@ public:
 	void init(const T *buf, size_t bitLen)
 	{
 		resize(bitLen);
-		std::copy(buf, buf + v_.size(), &v_[0]);
+		std::copy(buf, buf + v_.size(), v_.data());
 	}
 	void resize(size_t bitLen)
 	{
@@ -247,8 +247,8 @@ public:
 		ResetBlockBit(v_.data(), idx);
 	}
 	size_t size() const { return bitLen_; }
-	const T *getBlock() const { return &v_[0]; }
-	T *getBlock() { return &v_[0]; }
+	const T *getBlock() const { return v_.data(); }
+	T *getBlock() { return v_.data(); }
 	size_t getBlockSize() const { return v_.size(); }
 	/*
 		append src[0, bitLen)
